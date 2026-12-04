@@ -44,6 +44,8 @@
 
     /* seta do select (o traço é o --muted #9aa6b4 codificado no SVG) */
     --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%239aa6b4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    /* tique do consentimento (o traço é o --ink #0d1117 codificado no SVG) */
+    --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.2 12 13 4.5' fill='none' stroke='%230d1117' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 
     color-scheme: dark;
   }
@@ -288,6 +290,10 @@
   }
   .grid2 { display: grid; gap: 0.9rem 1rem; }
   @media (min-width: 620px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  .form-shell.destaque {                     /* gancho para destacar o formulário */
+    border-color: var(--amarelo);
+    outline: 2px solid var(--amarelo); outline-offset: 2px;
+  }
   .field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
   .field label, .field .lbl {
     font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em;
@@ -311,8 +317,11 @@
   }
   .field select:focus-visible, .field input:focus-visible, .field textarea:focus-visible { border-color: var(--amarelo); }
   .field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: 0.85; }
-  /* erro de campo: o JS marca aria-invalid antes de devolver o foco */
-  .field [aria-invalid="true"] { border-color: var(--accent); }
+  /* erro de campo: o JS marca aria-invalid antes de devolver o foco.
+     Precisa vencer a regra de foco (mesma especificidade, declarada antes). */
+  .field input[aria-invalid="true"],
+  .field select[aria-invalid="true"],
+  .field textarea[aria-invalid="true"] { border-color: var(--accent); }
 
   /* ---- blocos de chips em fieldset ---- */
   fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
@@ -323,22 +332,36 @@
   .form-shell > .field { margin-top: 1.2rem; }
   .form-shell > .field > .consent { margin-top: 0.3rem; }
 
-  .consent {
+  /* ---- consentimento (é um label dentro de .field: desfaz o estilo de rótulo) ---- */
+  label.consent {
     display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.65rem;
     align-items: start;
     padding: 0.8rem 0.85rem;
     background: var(--ink-3); border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     cursor: pointer;
-    color: var(--muted); font-size: 0.82rem; line-height: 1.5;
+    color: var(--muted);
+    font-size: 0.82rem; font-weight: 400; line-height: 1.5;
+    letter-spacing: 0; text-transform: none;
   }
-  .consent input {
-    width: 1.15em; height: 1.15em; margin: 0.16em 0 0;
-    accent-color: var(--amarelo); cursor: pointer;
+  label.consent input {
+    appearance: none; -webkit-appearance: none;
+    width: 22px; height: 22px; margin: 0;
+    background-color: var(--ink);
+    border: 1px solid var(--muted); border-radius: 5px;
+    cursor: pointer;
   }
-  .consent b { color: var(--paper); }
-  .consent:has(input:checked) { border-color: var(--muted); }
-  .consent:has(input[aria-invalid="true"]) { border-color: var(--accent); }
+  label.consent input:checked {
+    background-color: var(--amarelo);
+    background-image: var(--check);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 13px 13px;
+    border-color: var(--amarelo);
+  }
+  label.consent b { color: var(--paper); }
+  label.consent:has(input:checked) { border-color: var(--muted); }
+  label.consent:has(input[aria-invalid="true"]) { border-color: var(--accent); }
   #privacidade-aviso { font-size: 0.8rem; }
   #privacidade-aviso b { color: var(--paper); }
 
@@ -350,7 +373,8 @@
     min-height: 44px; min-width: 44px; padding: 0.45rem 0.85rem;
     border-radius: 999px; border: 1px solid var(--line);
     background: var(--ink-3); color: var(--paper);
-    font-size: var(--t-small); line-height: 1.2;
+    font-size: var(--t-small); font-weight: 500; line-height: 1.2;
+    letter-spacing: 0.01em; text-transform: none;   /* o rótulo é caixa alta; a resposta não */
     user-select: none; text-align: center;
   }
   .chip input:checked + span {
@@ -378,6 +402,7 @@
 
   .cta.sem-borda { border-width: 0; }
   .out-actions.com-topo { margin-top: 1.3rem; }
+  .out-actions.com-topo .cta { flex: 1 1 auto; }   /* o botão principal ocupa a linha */
   #form-erro { margin-top: 0.65rem; color: var(--accent); }
   #consent-erro, #copy-hint { margin-top: 0.5rem; }
   .hint.separado { margin-top: 0.95rem; }
@@ -452,23 +477,8 @@
   }
 
 /* ============================================================
-   Acréscimos do passo de segurança e acessibilidade (04/12/2026)
+   Movimento reduzido / foco — fim da folha.
+   (O bloco antigo de "acréscimos" foi dobrado nas seções acima:
+    textarea, fieldset, .solto, .consent, .hint.separado,
+    .cta.sem-borda e .out-actions.com-topo têm regra única.)
    ============================================================ */
-fieldset.fs { border: 0; padding: 0; margin: 0; min-width: 0; }
-fieldset.fs > legend.lbl { padding: 0; margin-bottom: 0.3rem; }
-.field textarea {
-  width: 100%; min-height: 62px; padding: 0.6rem 0.7rem; resize: vertical;
-  background: var(--ink-3); color: var(--paper); border: 1px solid var(--line);
-  border-radius: 9px; font-family: inherit; font-size: 0.98rem; line-height: 1.45;
-}
-.field textarea:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
-.solto { text-transform: none; letter-spacing: 0; font-weight: 500; }
-.hint.separado { margin-top: 0.9rem; }
-.consent { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.88rem; line-height: 1.45; cursor: pointer; }
-.consent input { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; margin: 0.15rem 0 0; accent-color: var(--amarelo); }
-.consent input:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
-.cta.sem-borda { border: 0; }
-.out-actions.com-topo { margin-top: 1.1rem; }
-.btn-ghost[hidden] { display: none; }
-.form-shell.destaque { border-color: var(--amarelo); box-shadow: 0 0 0 3px rgba(255, 210, 74, 0.5); }
-#privacidade details p { margin-top: 0.45rem; }
