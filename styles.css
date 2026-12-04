@@ -409,3 +409,17 @@ details p { color: var(--concrete-400); font-size: 0.88rem; margin-top: 0.45rem;
 .cta-topo .cta { flex: 1 1 auto; }
 .cta-topo .cta.secundario { flex: 0 0 auto; }
 @media (max-width: 420px) { .cta-topo .cta.secundario { flex: 1 1 auto; } }
+
+/* correções de compra: botões na mesma altura e vermelho com contraste AA */
+.cta { background: #c1302b; }
+.cta:hover { background: #a92824; }
+.cta-topo { gap: 0.55rem; }
+.cta-topo .cta { flex: 1 1 100%; }
+.cta-topo .cta.secundario {
+  flex: 1 1 100%; padding: 0.9rem 1.2rem; font-size: 0.74rem;
+  min-height: 52px; color: var(--concrete-300);
+}
+@media (min-width: 520px) {
+  .cta-topo .cta { flex: 0 1 auto; }
+  .cta-topo .cta.secundario { flex: 0 0 auto; }
+}
