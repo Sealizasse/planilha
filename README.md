@@ -1,6 +1,11 @@
-# Planilha personalizada — página de venda
+# Planilha personalizada de corrida
 
-Página estática do funil da planilha personalizada (R$ 9,90), ligada ao direct do Instagram.
-Gerada no projeto `videos-ia`; a fonte é `pagina-planilha/index.html` do repositório principal.
+Página de venda da planilha personalizada de 8 semanas (R$ 9,90), com formulário de seleções que monta
+o pedido para o direct do Instagram.
 
-Para ligar o checkout: editar a constante `CHECKOUT` no fim do `index.html`.
+- `index.html` — a página
+- `styles.css` — o visual
+- `app.js` — comportamento (nenhuma requisição para fora)
+- `favicon.svg` — ícone
+
+Publicada em https://pacheco171.github.io/planilha/
