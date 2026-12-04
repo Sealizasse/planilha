@@ -456,6 +456,7 @@
       ctaTop.href = CHECKOUT;
       ctaTop.textContent = 'Pagar R$ 9,90 e montar meu treino';
     } else if (badge) {
+      badge.hidden = false;
       badge.classList.add('on');
     }
   }
