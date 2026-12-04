@@ -1,158 +1,19 @@
-<title>Planilha Personalizada</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Planilha personalizada de corrida — R$ 9,90</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap">
-<style>
-  /* ============================================================
-     PLANILHA PERSONALIZADA — página de venda (canal @sealizasse)
-     Cor: tinta escura + vermelho do canal + amarelo da legenda pop
-     Tipo: Archivo Black (pôster) + Inter (texto)
-     Layout: coluna única, cartões de borda dura, passe de guia
-     ============================================================ */
-  :root {
-    --ink: #0d1117;
-    --ink-2: #151b24;
-    --ink-3: #1e2632;
-    --line: #2c3644;
-    --paper: #f4f1ea;
-    --muted: #9aa6b4;
-    --accent: #ff4a3d;
-    --accent-ink: #2a0a06;
-    --amarelo: #ffd24a;
-    --ok: #46c98a;
-    --radius: 14px;
-    color-scheme: dark;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-size: 16px;
-    line-height: 1.55;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
-  .wrap { max-width: 760px; margin: 0 auto; }
-  h1, h2, h3 { font-family: "Archivo Black", Inter, sans-serif; font-weight: 400; line-height: 0.98; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
-  h1 { font-size: clamp(2.1rem, 8vw, 3.6rem); text-transform: uppercase; }
-  h2 { font-size: clamp(1.5rem, 5.5vw, 2.2rem); text-transform: uppercase; }
-  h3 { font-size: 1.05rem; letter-spacing: 0.01em; }
-  p { margin: 0; }
-  .eyebrow {
-    display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em;
-    text-transform: uppercase; color: var(--amarelo);
-    border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; background: var(--ink-2);
-  }
-  .lead { color: var(--muted); font-size: 1.02rem; max-width: 52ch; }
-  .stack > * + * { margin-top: 0; }
-
-  /* hero */
-  .hero {
-    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
-    padding-top: calc(env(safe-area-inset-top, 0px) + 2.6rem);
-    padding-bottom: 2.2rem;
-    display: flex; flex-direction: column; gap: 1.05rem;
-  }
-  .hero h1 span { color: var(--accent); display: block; }
-  .price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem 1rem; }
-  .price { font-family: "Archivo Black", Inter, sans-serif; font-size: 2.5rem; color: var(--amarelo); font-variant-numeric: tabular-nums; }
-  .price small { font-size: 0.9rem; color: var(--muted); font-family: Inter, sans-serif; font-weight: 500; }
-
-  .cta {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
-    background: var(--accent); color: #fff; text-decoration: none;
-    font-weight: 700; font-size: 1.02rem; padding: 1rem 1.3rem; border-radius: 10px;
-    border: 2px solid var(--accent); min-height: 54px; text-align: center;
-    transition: transform 0.12s ease, filter 0.12s ease;
-  }
-  .cta:hover { filter: brightness(1.07); transform: translateY(-1px); }
-  .cta:focus-visible, .btn-ghost:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
-  .cta-note { font-size: 0.82rem; color: var(--muted); }
-  .preview-badge {
-    display: none; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em;
-    color: var(--accent-ink); background: var(--amarelo); border-radius: 6px; padding: 4px 8px; align-self: flex-start;
-  }
-  .preview-badge.on { display: inline-block; }
-
-  section { padding-block: 2.4rem; border-top: 1px solid var(--line); }
-  .sec-head { display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 1.4rem; }
-
-  .cards { display: grid; gap: 0.8rem; }
-  @media (min-width: 640px) { .cards.tres { grid-template-columns: repeat(3, 1fr); } }
-  .card {
-    background: var(--ink-2); border: 1px solid var(--line); border-left: 3px solid var(--accent);
-    border-radius: var(--radius); padding: 1rem 1.05rem; display: flex; flex-direction: column; gap: 0.35rem;
-  }
-  .card .k { font-family: "Archivo Black", Inter, sans-serif; font-size: 1.6rem; color: var(--amarelo); line-height: 1; font-variant-numeric: tabular-nums; }
-  .card p { color: var(--muted); font-size: 0.92rem; }
-
-  .fails { display: grid; gap: 0.55rem; padding: 0; margin: 0; list-style: none; }
-  .fails li { display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.6rem; color: var(--muted); font-size: 0.95rem; }
-  .fails b { color: var(--paper); }
-  .x { color: var(--accent); font-weight: 700; }
-
-  .steps { counter-reset: s; display: grid; gap: 0.75rem; }
-  .step { display: grid; grid-template-columns: 2.1rem 1fr; gap: 0.75rem; align-items: start; }
-  .step::before {
-    counter-increment: s; content: counter(s);
-    font-family: "Archivo Black", Inter, sans-serif; font-size: 1rem; color: var(--ink);
-    background: var(--amarelo); width: 2.1rem; height: 2.1rem; border-radius: 50%;
-    display: grid; place-items: center;
-  }
-  .step p { color: var(--muted); font-size: 0.95rem; }
-  .step b { color: var(--paper); }
-
-  /* formulário */
-  .form-shell { background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
-  .grid2 { display: grid; gap: 0.9rem; }
-  @media (min-width: 620px) { .grid2 { grid-template-columns: 1fr 1fr; } }
-  .field { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
-  .field label, .field .lbl { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
-  .field select, .field input[type="text"] {
-    appearance: none; width: 100%; min-height: 46px; padding: 0.6rem 0.7rem;
-    background: var(--ink-3); color: var(--paper); border: 1px solid var(--line); border-radius: 9px;
-    font-family: inherit; font-size: 0.98rem;
-  }
-  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-  .chip { position: relative; }
-  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .chip span {
-    display: inline-block; padding: 0.5rem 0.8rem; border-radius: 999px; border: 1px solid var(--line);
-    background: var(--ink-3); color: var(--paper); font-size: 0.9rem; cursor: pointer; user-select: none;
-    min-width: 44px; text-align: center;
-  }
-  .chip input:checked + span { background: var(--amarelo); border-color: var(--amarelo); color: var(--ink); font-weight: 700; }
-  .chip input:focus-visible + span { outline: 3px solid var(--amarelo); outline-offset: 2px; }
-  .alert { border: 1px solid #7a2b22; background: #2a1310; color: #ffb9ae; border-radius: 10px; padding: 0.7rem 0.85rem; font-size: 0.88rem; }
-  .btn-ghost {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 50px;
-    padding: 0.8rem 1.1rem; border-radius: 10px; border: 1px solid var(--line); background: var(--ink-3);
-    color: var(--paper); font-family: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointer;
-  }
-  .btn-ghost:hover { border-color: var(--muted); }
-  .out { display: none; gap: 0.7rem; flex-direction: column; margin-top: 1rem; }
-  .out.on { display: flex; }
-  .out pre {
-    margin: 0; white-space: pre-wrap; word-break: break-word; font-size: 0.86rem; line-height: 1.5;
-    background: var(--ink-3); border: 1px dashed var(--line); border-radius: 10px; padding: 0.9rem;
-    color: var(--paper); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    max-height: 320px; overflow: auto;
-  }
-  .out-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .hint { font-size: 0.82rem; color: var(--muted); }
-
-  details { border-top: 1px solid var(--line); padding-block: 0.9rem; }
-  summary { cursor: pointer; font-weight: 600; color: var(--paper); }
-  details p { color: var(--muted); font-size: 0.93rem; margin-top: 0.5rem; }
-
-  footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 0.5rem; }
-  footer a { color: var(--amarelo); }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
 <div class="wrap">
 
@@ -164,9 +25,9 @@
       <span class="price">R$ 9,90<small> pagamento único</small></span>
       <span class="cta-note">Garantia de 7 dias. Entrega no direct, no mesmo dia.</span>
     </div>
-    <a class="cta" id="cta-top" href="#pedido">Quero a minha por R$ 9,90</a>
+    <a class="cta" id="cta-top" href="https://link.infinitepay.io/enzzo-othavio/VC05LTktUg-d7iy6JWmQe-9,90" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Pagar R$ 9,90 e montar meu treino</a>
     <span class="preview-badge" id="preview-badge">Prévia · o link de pagamento ainda não está ligado</span>
-    <p class="cta-note">Pix ou cartão. Sem assinatura, sem cobrança mensal.</p>
+    <p class="cta-note">Pagamento pelo InfinitePay, no Pix ou no cartão. Nenhum dado de cartão passa por esta página.</p>
   </header>
 
   <section aria-labelledby="t-porque">
@@ -203,7 +64,7 @@
         <p>A progressão sobe semana a semana, com semana de alívio antes de apertar de novo.</p>
       </div>
     </div>
-    <p class="hint" style="margin-top:0.9rem">Sem dieta e sem contagem de calorias: é treino e estrutura. Se você marcou alguma condição de saúde no formulário, eu peço a liberação do seu médico antes de montar.</p>
+    <p class="hint separado">Sem dieta e sem contagem de calorias: é treino e estrutura. Se você marcar alguma condição de saúde, eu peço a liberação do seu médico antes de montar — e se for dor no peito ou desmaio no esforço, a orientação é procurar avaliação primeiro.</p>
   </section>
 
   <section aria-labelledby="t-como">
@@ -211,7 +72,7 @@
       <h2 id="t-como">Como funciona</h2>
     </div>
     <div class="steps">
-      <div class="step"><p><b>Pague os R$ 9,90</b> no Pix ou no cartão. O checkout é do Mercado Pago.</p></div>
+      <div class="step"><p><b>Pague os R$ 9,90</b> no Pix ou no cartão, no checkout do InfinitePay. O comprovante traz um código de transação — é ele que eu confiro antes de montar.</p></div>
       <div class="step"><p><b>Responda marcando</b> — quase tudo é escolher uma opção, leva menos de dois minutos. Nada de escrever textão.</p></div>
       <div class="step"><p><b>Receba no direct</b> o seu PDF montado à mão, no mesmo dia. A partir daí é só seguir a semana.</p></div>
     </div>
@@ -221,19 +82,26 @@
     <div class="sec-head">
       <h2 id="t-pedido">Já pagou? Monte o seu pedido</h2>
       <p class="lead">Marque as opções abaixo. No fim, a página monta o pedido pronto: você copia e manda no direct, e eu recebo tudo organizado em uma mensagem só.</p>
+      <p class="hint">As perguntas incluem dados de saúde. Eles servem para uma coisa só: montar a sua planilha. Leia a <a href="#privacidade">política de privacidade</a> antes de responder.</p>
     </div>
 
     <form class="form-shell" id="form" novalidate>
+      <noscript><p class="alert">Sem JavaScript o pedido não é montado. Ligue o JavaScript ou me chame no direct: @sealizasse.</p></noscript>
+
       <div class="grid2">
         <div class="field">
           <label for="nome">Seu nome</label>
-          <input type="text" id="nome" name="nome" autocomplete="given-name" placeholder="Como você quer ser chamado">
+          <input type="text" id="nome" name="nome" autocomplete="given-name" maxlength="60" placeholder="Como você quer ser chamado">
         </div>
         <div class="field">
           <label for="insta">Seu @ no Instagram</label>
-          <input type="text" id="insta" name="insta" autocomplete="off" placeholder="para eu te achar no direct">
+          <input type="text" id="insta" name="insta" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="31" placeholder="para eu te achar no direct">
         </div>
 
+        <div class="field">
+          <label for="codigo">Código do pagamento</label>
+          <input type="text" id="codigo" name="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="ID da transação do InfinitePay">
+        </div>
         <div class="field">
           <label for="idade">Idade</label>
           <select id="idade"><option value="">Escolha</option><option>até 19</option><option>20 a 29</option><option>30 a 39</option><option>40 a 49</option><option>50 ou mais</option></select>
@@ -247,7 +115,7 @@
           <select id="altura"><option value="">Escolha</option><option>até 1,60 m</option><option>1,61 a 1,70 m</option><option>1,71 a 1,80 m</option><option>1,81 m ou mais</option></select>
         </div>
         <div class="field">
-          <label for="sexo">Sexo biológico <span style="text-transform:none;letter-spacing:0">(muda a progressão)</span></label>
+          <label for="sexo">Sexo biológico <span class="solto">(muda a progressão)</span></label>
           <select id="sexo"><option value="">Escolha</option><option>Feminino</option><option>Masculino</option><option>Prefiro não dizer</option></select>
         </div>
 
@@ -280,9 +148,10 @@
           <select id="dor"><option value="">Escolha</option><option>nenhuma</option><option>joelho</option><option>canela</option><option>pé ou tornozelo</option><option>quadril ou lombar</option><option>outra</option></select>
         </div>
       </div>
+      <p class="hint" id="codigo-hint">O código está no comprovante do InfinitePay. Confiro no painel antes de montar. Não mande número de cartão.</p>
 
-      <div class="field" style="margin-top:1rem">
-        <span class="lbl">Dias que você tem de verdade</span>
+      <fieldset class="field fs">
+        <legend class="lbl">Dias que você tem de verdade</legend>
         <div class="chips" id="dias">
           <label class="chip"><input type="checkbox" value="2 dias"><span>2</span></label>
           <label class="chip"><input type="checkbox" value="3 dias"><span>3</span></label>
@@ -290,42 +159,61 @@
           <label class="chip"><input type="checkbox" value="5 dias"><span>5</span></label>
           <label class="chip"><input type="checkbox" value="6 dias"><span>6</span></label>
         </div>
-      </div>
+      </fieldset>
 
-      <div class="field" style="margin-top:1rem">
-        <span class="lbl">Já tentou antes</span>
+      <fieldset class="field fs">
+        <legend class="lbl">Já tentou antes</legend>
         <div class="chips" id="tentou">
           <label class="chip"><input type="checkbox" value="nada"><span>nada</span></label>
           <label class="chip"><input type="checkbox" value="planilha de internet"><span>planilha da internet</span></label>
           <label class="chip"><input type="checkbox" value="aplicativo"><span>aplicativo</span></label>
           <label class="chip"><input type="checkbox" value="assessoria"><span>assessoria</span></label>
         </div>
-      </div>
+      </fieldset>
 
-      <div class="field" style="margin-top:1rem">
-        <span class="lbl">Saúde — marque se for o seu caso</span>
-        <div class="chips" id="saude">
+      <fieldset class="field fs">
+        <legend class="lbl">Saúde — marque se for o seu caso</legend>
+        <div class="chips" id="saude" aria-describedby="saude-aviso">
           <label class="chip"><input type="checkbox" value="pressão alta ou problema de coração"><span>pressão / coração</span></label>
           <label class="chip"><input type="checkbox" value="dor no peito ou desmaio no esforço"><span>dor no peito</span></label>
           <label class="chip"><input type="checkbox" value="grávida ou pós-parto"><span>grávida / pós-parto</span></label>
           <label class="chip"><input type="checkbox" value="cirurgia nos últimos 6 meses"><span>cirurgia recente</span></label>
           <label class="chip"><input type="checkbox" value="medicação contínua"><span>medicação</span></label>
         </div>
-        <div class="alert" id="saude-aviso" hidden>Com essa marcação eu não monto no escuro: peço a liberação do seu médico e monto assim que ela chegar.</div>
+        <div class="alert" id="saude-aviso" hidden>Com o que você marcou, eu não monto no escuro: peço a liberação do seu médico e monto assim que ela chegar. <b>Se você marcou dor no peito ou desmaio no esforço, procure avaliação médica antes de qualquer treino</b> — nesse caso não é burocracia minha, é a única resposta segura.</div>
+      </fieldset>
+
+      <div class="field">
+        <label for="obs">Quer acrescentar algo? <span class="solto">(opcional)</span></label>
+        <textarea id="obs" name="obs" rows="2" maxlength="280" placeholder="Prova marcada, horário que treina, o que já travou antes…"></textarea>
       </div>
 
-      <div class="out-actions" style="margin-top:1.1rem">
-        <button class="cta" type="submit" style="border:0">Montar meu pedido</button>
+      <div class="field" id="consentimento">
+        <p class="hint" id="privacidade-aviso">
+          <b>Para que eu uso o que você marcar aqui:</b> idade, peso, altura, sexo, histórico de corrida,
+          dor/lesão e as marcações de saúde servem para uma única coisa — montar a sua planilha. Não são
+          vendidos, não viram anúncio e são apagados do direct depois da entrega. O pagamento é processado
+          pelo InfinitePay; esta página não vê nem guarda dado de cartão.
+          Detalhes na <a href="#privacidade">política de privacidade</a>.
+        </p>
+        <label class="consent">
+          <input type="checkbox" id="consent" name="consent" aria-describedby="privacidade-aviso">
+          <span>Autorizo o uso dos <b>dados de saúde</b> que marquei neste formulário (dor ou lesão, pressão alta, problema de coração, dor no peito, gravidez ou pós-parto, cirurgia recente, medicação contínua) para a única finalidade de montar a minha planilha de treino. Sei que posso retirar esta autorização a qualquer momento pelo direct do <b>@sealizasse</b>, pedindo a exclusão dos meus dados.</span>
+        </label>
+        <p class="hint" id="consent-erro" hidden>Falta marcar a autorização de uso dos dados de saúde.</p>
+      </div>
+
+      <div class="out-actions com-topo">
+        <button class="cta sem-borda" type="submit">Montar meu pedido</button>
         <button class="btn-ghost" type="reset">Limpar</button>
       </div>
-      <p class="hint" id="form-erro" hidden style="margin-top:0.6rem;color:var(--accent)">Faltam o seu nome e o @ para eu te achar no direct.</p>
+      <p class="hint" id="form-erro" hidden>Faltam o seu nome e o @ para eu te achar no direct.</p>
 
-      <div class="out" id="out">
-        <pre id="out-text" tabindex="0"></pre>
+      <div class="out" id="out" role="status" aria-live="polite" aria-atomic="false">
+        <pre id="out-text" tabindex="0" aria-label="Seu pedido"></pre>
         <div class="out-actions">
           <button class="btn-ghost" type="button" id="btn-copy">Copiar pedido</button>
-          <a class="btn-ghost" id="btn-direct" href="https://ig.me/m/sealizasse" target="_blank" rel="noopener">Abrir o direct</a>
-          <a class="btn-ghost" id="btn-wa" href="#" target="_blank" rel="noopener" hidden>Mandar no WhatsApp</a>
+          <a class="btn-ghost" id="btn-direct" href="https://ig.me/m/sealizasse" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Abrir o direct</a>
         </div>
         <p class="hint" id="copy-hint" hidden>Pedido copiado. Cole no direct e eu recebo tudo de uma vez.</p>
       </div>
@@ -339,109 +227,62 @@
     <details><summary>Vem dieta ou contagem de calorias?</summary><p>Não. É treino de corrida e força, sem prescrição nutricional. Isso é decisão consciente, não esquecimento.</p></details>
     <details><summary>Em quanto tempo eu recebo?</summary><p>No mesmo dia. Você paga, responde marcando e manda o pedido no direct; eu monto e devolvo o PDF por lá.</p></details>
     <details><summary>Quanto tempo leva para responder as perguntas?</summary><p>Menos de dois minutos: são escolhas de lista, não texto livre.</p></details>
+    <details><summary>Quem monta a planilha?</summary><p>Quem escreve os vídeos do canal @sealizasse, à mão, a partir do seu pedido. Não é gerada automaticamente.</p></details>
+  </section>
+
+  <section aria-labelledby="t-priv" id="privacidade">
+    <div class="sec-head">
+      <h2 id="t-priv">Política de privacidade</h2>
+      <p class="lead">Vale para esta página e para o atendimento no direct do @sealizasse. Última atualização: 04/12/2026.</p>
+    </div>
+
+    <details open><summary>Quem trata os seus dados</summary>
+      <p>O controlador é o titular do perfil <b>@sealizasse</b>, que vende a planilha. Os dados de identificação e o CPF/CNPJ do vendedor aparecem na página de pagamento do InfinitePay antes da confirmação da compra. Contato para qualquer assunto de privacidade: o direct do @sealizasse.</p>
+    </details>
+
+    <details open><summary>O que é coletado e por quê</summary>
+      <p>Nome, @ do Instagram, faixa de idade, faixa de peso, faixa de altura, sexo biológico, tempo de corrida, frequência atual, volume semanal, meta, prazo, tempo por treino, dias disponíveis, tentativas anteriores, dor ou lesão, as condições de saúde que você marcar, o que escrever no campo livre e o código da transação do InfinitePay.</p>
+      <p><b>Finalidade única:</b> montar e entregar a sua planilha, responder dúvidas sobre ela e cumprir a garantia de 7 dias. Não há perfilamento, decisão automatizada nem uso para anúncio.</p>
+    </details>
+
+    <details open><summary>Base legal</summary>
+      <p>Os dados de saúde são tratados com base no seu <b>consentimento específico e destacado</b>, dado no formulário; os demais, com base na execução do serviço contratado (LGPD, art. 7, V e art. 11, I). Você pode retirar o consentimento a qualquer momento. Dado de saúde não é vendido nem cedido a ninguém com finalidade econômica.</p>
+    </details>
+
+    <details open><summary>Como o pedido chega até mim</summary>
+      <p>Esta página não tem servidor e não envia nada sozinha: o pedido é montado dentro do seu navegador, você copia e você envia no direct. Só o que você enviar é recebido. A página não usa cookie, não usa rastreador de analytics e não guarda as respostas de saúde no seu aparelho — as demais respostas ficam num rascunho no seu próprio navegador, que você apaga no botão "Limpar".</p>
+    </details>
+
+    <details open><summary>Com quem os dados são compartilhados</summary>
+      <p><b>Instagram / Meta</b>: é o canal por onde a mensagem viaja e fica armazenada, conforme a política dela.</p>
+      <p><b>InfinitePay</b>: processa o pagamento. Os dados de cartão são digitados lá, nunca nesta página; eu recebo apenas a confirmação e o código da transação.</p>
+      <p>Fora esses casos, nada é repassado a ninguém.</p>
+    </details>
+
+    <details open><summary>Por quanto tempo fica guardado</summary>
+      <p>O pedido com os dados de saúde fica no direct até a entrega da planilha e é apagado em até 30 dias depois dela. O comprovante de pagamento é guardado por 5 anos, por obrigação fiscal. A sua planilha fica com você; a minha cópia do arquivo é apagada depois do envio.</p>
+    </details>
+
+    <details open><summary>Seus direitos e como pedir a exclusão</summary>
+      <p>A LGPD garante confirmação de tratamento, acesso, correção, eliminação, informação sobre compartilhamento e revogação do consentimento. Para exercer qualquer um, mande uma mensagem no direct do <b>@sealizasse</b> escrevendo "privacidade". Respondo em até 15 dias e apago o que for pedido, sem precisar de justificativa.</p>
+    </details>
+
+    <details><summary>Menores de idade</summary>
+      <p>O serviço é para maiores de 18 anos. Se você é menor, fale comigo junto de um responsável antes de responder o formulário.</p>
+    </details>
+
+    <details><summary>Segurança e mudanças nesta política</summary>
+      <p>O acesso às mensagens é protegido pela senha da conta do Instagram, com verificação em dois fatores, e o pedido não é copiado para planilha, nuvem ou pasta compartilhada. Se a política mudar, a data no topo muda junto; mudança que amplie o uso dos seus dados é avisada no direct antes de valer.</p>
+    </details>
   </section>
 
   <footer>
+    <p>Planilha personalizada é um serviço digital vendido pelo titular do perfil @sealizasse. Atendimento e contato: direct do @sealizasse, resposta em até 24 h em dias úteis.</p>
     <p>Conteúdo de orientação e estrutura de treino. Não substitui avaliação médica, fisioterápica ou nutricional.</p>
-    <p>Dúvidas: <a href="https://www.instagram.com/sealizasse/" target="_blank" rel="noopener">@sealizasse</a> no Instagram.</p>
+    <p>Esta página não é afiliada nem patrocinada pelo Instagram ou pela Meta. Dúvidas: <a href="https://www.instagram.com/sealizasse/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">@sealizasse</a>.</p>
   </footer>
 </div>
 
-<script>
-  // ------------------------------------------------------------------
-  // Troque apenas esta constante quando o checkout existir.
-  // Enquanto estiver vazia, a página mostra o aviso de prévia.
-  // ------------------------------------------------------------------
-  const CHECKOUT = "https://link.infinitepay.io/enzzo-othavio/VC05LTktUg-d7iy6JWmQe-9,90";
-  const WHATSAPP = ""; // ex.: "5511999999999" — com DDI e DDD, só números
-
-  const badge = document.getElementById('preview-badge');
-  const ctaTop = document.getElementById('cta-top');
-  if (CHECKOUT) {
-    ctaTop.href = CHECKOUT;
-    ctaTop.textContent = 'Pagar R$ 9,90 e montar meu treino';
-  } else {
-    badge.classList.add('on');
-  }
-
-  const form = document.getElementById('form');
-  const out = document.getElementById('out');
-  const outText = document.getElementById('out-text');
-  const erro = document.getElementById('form-erro');
-  const copyHint = document.getElementById('copy-hint');
-  const saude = document.getElementById('saude');
-  const saudeAviso = document.getElementById('saude-aviso');
-
-  const val = (id) => document.getElementById(id).value.trim();
-  const marcados = (id) => Array.from(document.querySelectorAll('#' + id + ' input:checked')).map(i => i.value);
-  const ou = (v) => v || 'não disse';
-
-  function montar() {
-    const linhas = [
-      'PEDIDO DE PLANILHA PERSONALIZADA — R$ 9,90',
-      '',
-      'Nome: ' + ou(val('nome')),
-      'Instagram: ' + (val('insta') ? (val('insta').startsWith('@') ? val('insta') : '@' + val('insta')) : 'não disse'),
-      '',
-      'Quem é: ' + ou(val('idade')) + ' · ' + ou(val('peso')) + ' · ' + ou(val('altura')) + ' · ' + ou(val('sexo')),
-      'Corrida: ' + ou(val('tempo')) + ' · hoje ' + ou(val('nivel')),
-      'Volume atual: ' + ou(val('km')) + ' por semana',
-      'Dias livres: ' + (marcados('dias').join(', ') || 'não disse'),
-      'Tempo por treino: ' + ou(val('min')),
-      'Meta: ' + ou(val('meta')) + ' · para ' + ou(val('prazo')),
-      'Dor/lesão: ' + ou(val('dor')),
-      'Já tentou: ' + (marcados('tentou').join(', ') || 'nada'),
-      'Saúde: ' + (marcados('saude').join(', ') || 'nada a declarar'),
-    ];
-    return linhas.join('\n');
-  }
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!val('nome') || !val('insta')) {
-      erro.hidden = false;
-      out.classList.remove('on');
-      document.getElementById(!val('nome') ? 'nome' : 'insta').focus();
-      return;
-    }
-    erro.hidden = true;
-    const texto = montar();
-    outText.textContent = texto;
-    out.classList.add('on');
-    copyHint.hidden = true;
-    out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
-  });
-
-  form.addEventListener('reset', () => {
-    out.classList.remove('on');
-    erro.hidden = true;
-    copyHint.hidden = true;
-    saudeAviso.hidden = true;
-  });
-
-  saude.addEventListener('change', () => {
-    saudeAviso.hidden = marcados('saude').length === 0;
-  });
-
-  document.getElementById('btn-copy').addEventListener('click', async () => {
-    const texto = montar();
-    try {
-      await navigator.clipboard.writeText(texto);
-      copyHint.hidden = false;
-    } catch (err) {
-      const r = document.createRange();
-      r.selectNodeContents(outText);
-      const s = window.getSelection();
-      s.removeAllRanges();
-      s.addRange(r);
-      copyHint.textContent = 'Selecionado: aperte Ctrl+C (ou segure e copie no celular).';
-      copyHint.hidden = false;
-    }
-  });
-
-  if (WHATSAPP) {
-    const wa = document.getElementById('btn-wa');
-    wa.hidden = false;
-    wa.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(montar());
-  }
-</script>
+<script src="app.js" defer></script>
+</body>
+</html>
