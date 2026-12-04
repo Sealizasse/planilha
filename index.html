@@ -1,0 +1,447 @@
+<title>Planilha Personalizada</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* ============================================================
+     PLANILHA PERSONALIZADA — página de venda (canal @sealizasse)
+     Cor: tinta escura + vermelho do canal + amarelo da legenda pop
+     Tipo: Archivo Black (pôster) + Inter (texto)
+     Layout: coluna única, cartões de borda dura, passe de guia
+     ============================================================ */
+  :root {
+    --ink: #0d1117;
+    --ink-2: #151b24;
+    --ink-3: #1e2632;
+    --line: #2c3644;
+    --paper: #f4f1ea;
+    --muted: #9aa6b4;
+    --accent: #ff4a3d;
+    --accent-ink: #2a0a06;
+    --amarelo: #ffd24a;
+    --ok: #46c98a;
+    --radius: 14px;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1, h2, h3 { font-family: "Archivo Black", Inter, sans-serif; font-weight: 400; line-height: 0.98; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2.1rem, 8vw, 3.6rem); text-transform: uppercase; }
+  h2 { font-size: clamp(1.5rem, 5.5vw, 2.2rem); text-transform: uppercase; }
+  h3 { font-size: 1.05rem; letter-spacing: 0.01em; }
+  p { margin: 0; }
+  .eyebrow {
+    display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--amarelo);
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; background: var(--ink-2);
+  }
+  .lead { color: var(--muted); font-size: 1.02rem; max-width: 52ch; }
+  .stack > * + * { margin-top: 0; }
+
+  /* hero */
+  .hero {
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 2.6rem);
+    padding-bottom: 2.2rem;
+    display: flex; flex-direction: column; gap: 1.05rem;
+  }
+  .hero h1 span { color: var(--accent); display: block; }
+  .price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem 1rem; }
+  .price { font-family: "Archivo Black", Inter, sans-serif; font-size: 2.5rem; color: var(--amarelo); font-variant-numeric: tabular-nums; }
+  .price small { font-size: 0.9rem; color: var(--muted); font-family: Inter, sans-serif; font-weight: 500; }
+
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+    background: var(--accent); color: #fff; text-decoration: none;
+    font-weight: 700; font-size: 1.02rem; padding: 1rem 1.3rem; border-radius: 10px;
+    border: 2px solid var(--accent); min-height: 54px; text-align: center;
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+  .cta:hover { filter: brightness(1.07); transform: translateY(-1px); }
+  .cta:focus-visible, .btn-ghost:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+  .cta-note { font-size: 0.82rem; color: var(--muted); }
+  .preview-badge {
+    display: none; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em;
+    color: var(--accent-ink); background: var(--amarelo); border-radius: 6px; padding: 4px 8px; align-self: flex-start;
+  }
+  .preview-badge.on { display: inline-block; }
+
+  section { padding-block: 2.4rem; border-top: 1px solid var(--line); }
+  .sec-head { display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 1.4rem; }
+
+  .cards { display: grid; gap: 0.8rem; }
+  @media (min-width: 640px) { .cards.tres { grid-template-columns: repeat(3, 1fr); } }
+  .card {
+    background: var(--ink-2); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: var(--radius); padding: 1rem 1.05rem; display: flex; flex-direction: column; gap: 0.35rem;
+  }
+  .card .k { font-family: "Archivo Black", Inter, sans-serif; font-size: 1.6rem; color: var(--amarelo); line-height: 1; font-variant-numeric: tabular-nums; }
+  .card p { color: var(--muted); font-size: 0.92rem; }
+
+  .fails { display: grid; gap: 0.55rem; padding: 0; margin: 0; list-style: none; }
+  .fails li { display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.6rem; color: var(--muted); font-size: 0.95rem; }
+  .fails b { color: var(--paper); }
+  .x { color: var(--accent); font-weight: 700; }
+
+  .steps { counter-reset: s; display: grid; gap: 0.75rem; }
+  .step { display: grid; grid-template-columns: 2.1rem 1fr; gap: 0.75rem; align-items: start; }
+  .step::before {
+    counter-increment: s; content: counter(s);
+    font-family: "Archivo Black", Inter, sans-serif; font-size: 1rem; color: var(--ink);
+    background: var(--amarelo); width: 2.1rem; height: 2.1rem; border-radius: 50%;
+    display: grid; place-items: center;
+  }
+  .step p { color: var(--muted); font-size: 0.95rem; }
+  .step b { color: var(--paper); }
+
+  /* formulário */
+  .form-shell { background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+  .grid2 { display: grid; gap: 0.9rem; }
+  @media (min-width: 620px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+  .field label, .field .lbl { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  .field select, .field input[type="text"] {
+    appearance: none; width: 100%; min-height: 46px; padding: 0.6rem 0.7rem;
+    background: var(--ink-3); color: var(--paper); border: 1px solid var(--line); border-radius: 9px;
+    font-family: inherit; font-size: 0.98rem;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chip span {
+    display: inline-block; padding: 0.5rem 0.8rem; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--ink-3); color: var(--paper); font-size: 0.9rem; cursor: pointer; user-select: none;
+    min-width: 44px; text-align: center;
+  }
+  .chip input:checked + span { background: var(--amarelo); border-color: var(--amarelo); color: var(--ink); font-weight: 700; }
+  .chip input:focus-visible + span { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+  .alert { border: 1px solid #7a2b22; background: #2a1310; color: #ffb9ae; border-radius: 10px; padding: 0.7rem 0.85rem; font-size: 0.88rem; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 50px;
+    padding: 0.8rem 1.1rem; border-radius: 10px; border: 1px solid var(--line); background: var(--ink-3);
+    color: var(--paper); font-family: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointer;
+  }
+  .btn-ghost:hover { border-color: var(--muted); }
+  .out { display: none; gap: 0.7rem; flex-direction: column; margin-top: 1rem; }
+  .out.on { display: flex; }
+  .out pre {
+    margin: 0; white-space: pre-wrap; word-break: break-word; font-size: 0.86rem; line-height: 1.5;
+    background: var(--ink-3); border: 1px dashed var(--line); border-radius: 10px; padding: 0.9rem;
+    color: var(--paper); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    max-height: 320px; overflow: auto;
+  }
+  .out-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .hint { font-size: 0.82rem; color: var(--muted); }
+
+  details { border-top: 1px solid var(--line); padding-block: 0.9rem; }
+  summary { cursor: pointer; font-weight: 600; color: var(--paper); }
+  details p { color: var(--muted); font-size: 0.93rem; margin-top: 0.5rem; }
+
+  footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  footer a { color: var(--amarelo); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">Planilha personalizada · 8 semanas</span>
+    <h1>Seu treino montado<span>na sua vida</span></h1>
+    <p class="lead">Não é a planilha genérica da internet e não é o plano que a IA cospe em quinze segundos. É o seu treino de corrida com força, calendário e progressão, montado à mão a partir do que você responde aqui.</p>
+    <div class="price-row">
+      <span class="price">R$ 9,90<small> pagamento único</small></span>
+      <span class="cta-note">Garantia de 7 dias. Entrega no direct, no mesmo dia.</span>
+    </div>
+    <a class="cta" id="cta-top" href="#pedido">Quero a minha por R$ 9,90</a>
+    <span class="preview-badge" id="preview-badge">Prévia · o link de pagamento ainda não está ligado</span>
+    <p class="cta-note">Pix ou cartão. Sem assinatura, sem cobrança mensal.</p>
+  </header>
+
+  <section aria-labelledby="t-porque">
+    <div class="sec-head">
+      <h2 id="t-porque">Por que as outras falham</h2>
+      <p class="lead">A estrutura certa não é o problema. O problema é que nenhuma delas sabe quem vai correr.</p>
+    </div>
+    <ul class="fails">
+      <li><span class="x">×</span><p><b>A planilha de internet</b> serve para milhões de pessoas ao mesmo tempo. Ela não sabe quantos dias você tem, nem se você já corre ou está começando do zero.</p></li>
+      <li><span class="x">×</span><p><b>A inteligência artificial</b> acerta a estrutura e erra o corpo: não sabe que você dormiu cinco horas, não sente a fisgada no joelho e não vê a carga subir demais na terça.</p></li>
+      <li><span class="x">×</span><p><b>A assessoria</b> resolve, mas começa em centenas de reais por mês. Para quem quer organizar oito semanas, é caro demais.</p></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="t-recebe">
+    <div class="sec-head">
+      <h2 id="t-recebe">O que você recebe</h2>
+      <p class="lead">Um PDF que abre no celular, com a sua semana inteira escrita.</p>
+    </div>
+    <div class="cards tres">
+      <div class="card">
+        <span class="k">8</span>
+        <h3>semanas de calendário</h3>
+        <p>Cada dia marcado: corrida leve, tiro, longão e descanso. Você abre e sabe o que fazer hoje.</p>
+      </div>
+      <div class="card">
+        <span class="k">2×</span>
+        <h3>de força por semana</h3>
+        <p>O que fortalece o corpo que a corrida sozinha não fortalece — quadril, glúteo, panturrilha.</p>
+      </div>
+      <div class="card">
+        <span class="k">0</span>
+        <h3>treino repetido</h3>
+        <p>A progressão sobe semana a semana, com semana de alívio antes de apertar de novo.</p>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:0.9rem">Sem dieta e sem contagem de calorias: é treino e estrutura. Se você marcou alguma condição de saúde no formulário, eu peço a liberação do seu médico antes de montar.</p>
+  </section>
+
+  <section aria-labelledby="t-como">
+    <div class="sec-head">
+      <h2 id="t-como">Como funciona</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><p><b>Pague os R$ 9,90</b> no Pix ou no cartão. O checkout é do Mercado Pago.</p></div>
+      <div class="step"><p><b>Responda marcando</b> — quase tudo é escolher uma opção, leva menos de dois minutos. Nada de escrever textão.</p></div>
+      <div class="step"><p><b>Receba no direct</b> o seu PDF montado à mão, no mesmo dia. A partir daí é só seguir a semana.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-pedido" id="pedido">
+    <div class="sec-head">
+      <h2 id="t-pedido">Já pagou? Monte o seu pedido</h2>
+      <p class="lead">Marque as opções abaixo. No fim, a página monta o pedido pronto: você copia e manda no direct, e eu recebo tudo organizado em uma mensagem só.</p>
+    </div>
+
+    <form class="form-shell" id="form" novalidate>
+      <div class="grid2">
+        <div class="field">
+          <label for="nome">Seu nome</label>
+          <input type="text" id="nome" name="nome" autocomplete="given-name" placeholder="Como você quer ser chamado">
+        </div>
+        <div class="field">
+          <label for="insta">Seu @ no Instagram</label>
+          <input type="text" id="insta" name="insta" autocomplete="off" placeholder="para eu te achar no direct">
+        </div>
+
+        <div class="field">
+          <label for="idade">Idade</label>
+          <select id="idade"><option value="">Escolha</option><option>até 19</option><option>20 a 29</option><option>30 a 39</option><option>40 a 49</option><option>50 ou mais</option></select>
+        </div>
+        <div class="field">
+          <label for="peso">Peso</label>
+          <select id="peso"><option value="">Escolha</option><option>até 55 kg</option><option>56 a 65 kg</option><option>66 a 75 kg</option><option>76 a 85 kg</option><option>86 a 95 kg</option><option>mais de 95 kg</option></select>
+        </div>
+        <div class="field">
+          <label for="altura">Altura</label>
+          <select id="altura"><option value="">Escolha</option><option>até 1,60 m</option><option>1,61 a 1,70 m</option><option>1,71 a 1,80 m</option><option>1,81 m ou mais</option></select>
+        </div>
+        <div class="field">
+          <label for="sexo">Sexo biológico <span style="text-transform:none;letter-spacing:0">(muda a progressão)</span></label>
+          <select id="sexo"><option value="">Escolha</option><option>Feminino</option><option>Masculino</option><option>Prefiro não dizer</option></select>
+        </div>
+
+        <div class="field">
+          <label for="tempo">Há quanto tempo corre</label>
+          <select id="tempo"><option value="">Escolha</option><option>ainda não corro</option><option>menos de 6 meses</option><option>6 a 12 meses</option><option>1 a 3 anos</option><option>mais de 3 anos</option></select>
+        </div>
+        <div class="field">
+          <label for="nivel">Como está hoje</label>
+          <select id="nivel"><option value="">Escolha</option><option>parado</option><option>até 3 vezes na semana</option><option>mais de 3 vezes na semana</option><option>competindo</option></select>
+        </div>
+        <div class="field">
+          <label for="km">Quantos km por semana</label>
+          <select id="km"><option value="">Escolha</option><option>nenhum</option><option>até 10 km</option><option>11 a 25 km</option><option>26 a 40 km</option><option>mais de 40 km</option></select>
+        </div>
+        <div class="field">
+          <label for="meta">Sua meta</label>
+          <select id="meta"><option value="">Escolha</option><option>começar a correr</option><option>correr 5 km</option><option>correr 10 km</option><option>meia maratona</option><option>maratona</option><option>emagrecer e ganhar fôlego</option></select>
+        </div>
+        <div class="field">
+          <label for="prazo">Para quando</label>
+          <select id="prazo"><option value="">Escolha</option><option>as 8 semanas da planilha</option><option>3 meses</option><option>6 meses</option><option>sem data marcada</option></select>
+        </div>
+        <div class="field">
+          <label for="min">Tempo por treino</label>
+          <select id="min"><option value="">Escolha</option><option>30 minutos</option><option>45 minutos</option><option>1 hora</option><option>mais de 1 hora</option></select>
+        </div>
+        <div class="field">
+          <label for="dor">Dor ou lesão hoje</label>
+          <select id="dor"><option value="">Escolha</option><option>nenhuma</option><option>joelho</option><option>canela</option><option>pé ou tornozelo</option><option>quadril ou lombar</option><option>outra</option></select>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:1rem">
+        <span class="lbl">Dias que você tem de verdade</span>
+        <div class="chips" id="dias">
+          <label class="chip"><input type="checkbox" value="2 dias"><span>2</span></label>
+          <label class="chip"><input type="checkbox" value="3 dias"><span>3</span></label>
+          <label class="chip"><input type="checkbox" value="4 dias"><span>4</span></label>
+          <label class="chip"><input type="checkbox" value="5 dias"><span>5</span></label>
+          <label class="chip"><input type="checkbox" value="6 dias"><span>6</span></label>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:1rem">
+        <span class="lbl">Já tentou antes</span>
+        <div class="chips" id="tentou">
+          <label class="chip"><input type="checkbox" value="nada"><span>nada</span></label>
+          <label class="chip"><input type="checkbox" value="planilha de internet"><span>planilha da internet</span></label>
+          <label class="chip"><input type="checkbox" value="aplicativo"><span>aplicativo</span></label>
+          <label class="chip"><input type="checkbox" value="assessoria"><span>assessoria</span></label>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:1rem">
+        <span class="lbl">Saúde — marque se for o seu caso</span>
+        <div class="chips" id="saude">
+          <label class="chip"><input type="checkbox" value="pressão alta ou problema de coração"><span>pressão / coração</span></label>
+          <label class="chip"><input type="checkbox" value="dor no peito ou desmaio no esforço"><span>dor no peito</span></label>
+          <label class="chip"><input type="checkbox" value="grávida ou pós-parto"><span>grávida / pós-parto</span></label>
+          <label class="chip"><input type="checkbox" value="cirurgia nos últimos 6 meses"><span>cirurgia recente</span></label>
+          <label class="chip"><input type="checkbox" value="medicação contínua"><span>medicação</span></label>
+        </div>
+        <div class="alert" id="saude-aviso" hidden>Com essa marcação eu não monto no escuro: peço a liberação do seu médico e monto assim que ela chegar.</div>
+      </div>
+
+      <div class="out-actions" style="margin-top:1.1rem">
+        <button class="cta" type="submit" style="border:0">Montar meu pedido</button>
+        <button class="btn-ghost" type="reset">Limpar</button>
+      </div>
+      <p class="hint" id="form-erro" hidden style="margin-top:0.6rem;color:var(--accent)">Faltam o seu nome e o @ para eu te achar no direct.</p>
+
+      <div class="out" id="out">
+        <pre id="out-text" tabindex="0"></pre>
+        <div class="out-actions">
+          <button class="btn-ghost" type="button" id="btn-copy">Copiar pedido</button>
+          <a class="btn-ghost" id="btn-direct" href="https://ig.me/m/sealizasse" target="_blank" rel="noopener">Abrir o direct</a>
+          <a class="btn-ghost" id="btn-wa" href="#" target="_blank" rel="noopener" hidden>Mandar no WhatsApp</a>
+        </div>
+        <p class="hint" id="copy-hint" hidden>Pedido copiado. Cole no direct e eu recebo tudo de uma vez.</p>
+      </div>
+    </form>
+  </section>
+
+  <section aria-labelledby="t-faq">
+    <div class="sec-head"><h2 id="t-faq">Dúvidas rápidas</h2></div>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o dinheiro de volta. Sem formulário e sem discussão: basta responder no direct.</p></details>
+    <details><summary>Preciso correr rápido ou já estar em forma?</summary><p>Não. Tem opção para quem está começando do zero e opção para quem já compete. A planilha é montada sobre o seu ponto de partida.</p></details>
+    <details><summary>Vem dieta ou contagem de calorias?</summary><p>Não. É treino de corrida e força, sem prescrição nutricional. Isso é decisão consciente, não esquecimento.</p></details>
+    <details><summary>Em quanto tempo eu recebo?</summary><p>No mesmo dia. Você paga, responde marcando e manda o pedido no direct; eu monto e devolvo o PDF por lá.</p></details>
+    <details><summary>Quanto tempo leva para responder as perguntas?</summary><p>Menos de dois minutos: são escolhas de lista, não texto livre.</p></details>
+  </section>
+
+  <footer>
+    <p>Conteúdo de orientação e estrutura de treino. Não substitui avaliação médica, fisioterápica ou nutricional.</p>
+    <p>Dúvidas: <a href="https://www.instagram.com/sealizasse/" target="_blank" rel="noopener">@sealizasse</a> no Instagram.</p>
+  </footer>
+</div>
+
+<script>
+  // ------------------------------------------------------------------
+  // Troque apenas esta constante quando o checkout existir.
+  // Enquanto estiver vazia, a página mostra o aviso de prévia.
+  // ------------------------------------------------------------------
+  const CHECKOUT = "";
+  const WHATSAPP = ""; // ex.: "5511999999999" — com DDI e DDD, só números
+
+  const badge = document.getElementById('preview-badge');
+  const ctaTop = document.getElementById('cta-top');
+  if (CHECKOUT) {
+    ctaTop.href = CHECKOUT;
+    ctaTop.textContent = 'Pagar R$ 9,90 e montar meu treino';
+  } else {
+    badge.classList.add('on');
+  }
+
+  const form = document.getElementById('form');
+  const out = document.getElementById('out');
+  const outText = document.getElementById('out-text');
+  const erro = document.getElementById('form-erro');
+  const copyHint = document.getElementById('copy-hint');
+  const saude = document.getElementById('saude');
+  const saudeAviso = document.getElementById('saude-aviso');
+
+  const val = (id) => document.getElementById(id).value.trim();
+  const marcados = (id) => Array.from(document.querySelectorAll('#' + id + ' input:checked')).map(i => i.value);
+  const ou = (v) => v || 'não disse';
+
+  function montar() {
+    const linhas = [
+      'PEDIDO DE PLANILHA PERSONALIZADA — R$ 9,90',
+      '',
+      'Nome: ' + ou(val('nome')),
+      'Instagram: ' + (val('insta') ? (val('insta').startsWith('@') ? val('insta') : '@' + val('insta')) : 'não disse'),
+      '',
+      'Quem é: ' + ou(val('idade')) + ' · ' + ou(val('peso')) + ' · ' + ou(val('altura')) + ' · ' + ou(val('sexo')),
+      'Corrida: ' + ou(val('tempo')) + ' · hoje ' + ou(val('nivel')),
+      'Volume atual: ' + ou(val('km')) + ' por semana',
+      'Dias livres: ' + (marcados('dias').join(', ') || 'não disse'),
+      'Tempo por treino: ' + ou(val('min')),
+      'Meta: ' + ou(val('meta')) + ' · para ' + ou(val('prazo')),
+      'Dor/lesão: ' + ou(val('dor')),
+      'Já tentou: ' + (marcados('tentou').join(', ') || 'nada'),
+      'Saúde: ' + (marcados('saude').join(', ') || 'nada a declarar'),
+    ];
+    return linhas.join('\n');
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!val('nome') || !val('insta')) {
+      erro.hidden = false;
+      out.classList.remove('on');
+      document.getElementById(!val('nome') ? 'nome' : 'insta').focus();
+      return;
+    }
+    erro.hidden = true;
+    const texto = montar();
+    outText.textContent = texto;
+    out.classList.add('on');
+    copyHint.hidden = true;
+    out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+  });
+
+  form.addEventListener('reset', () => {
+    out.classList.remove('on');
+    erro.hidden = true;
+    copyHint.hidden = true;
+    saudeAviso.hidden = true;
+  });
+
+  saude.addEventListener('change', () => {
+    saudeAviso.hidden = marcados('saude').length === 0;
+  });
+
+  document.getElementById('btn-copy').addEventListener('click', async () => {
+    const texto = montar();
+    try {
+      await navigator.clipboard.writeText(texto);
+      copyHint.hidden = false;
+    } catch (err) {
+      const r = document.createRange();
+      r.selectNodeContents(outText);
+      const s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      copyHint.textContent = 'Selecionado: aperte Ctrl+C (ou segure e copie no celular).';
+      copyHint.hidden = false;
+    }
+  });
+
+  if (WHATSAPP) {
+    const wa = document.getElementById('btn-wa');
+    wa.hidden = false;
+    wa.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(montar());
+  }
+</script>
